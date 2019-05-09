@@ -2,22 +2,22 @@ In a production environment, a .htaccess file is necessary for the application t
 
 The full version I normally use is this:
 
-RewriteEngine On
+`RewriteEngine On`
 
-#### Some hosts may require you to use theRewriteBasedirective. #### If you need to use theRewriteBasedirective, it should be the #### absolute physical path to the directory that contains this htaccess file
+`#### Some hosts may require you to use theRewriteBasedirective. #### If you need to use theRewriteBasedirective, it should be the #### absolute physical path to the directory that contains this htaccess file`
 
-RewriteBase /
+`RewriteBase /`
 
-RewriteCond %{REQUEST_FILENAME} -s [OR]
+`RewriteCond %{REQUEST_FILENAME} -s [OR]`
 
-RewriteCond %{REQUEST_FILENAME} -l [OR]
+`RewriteCond %{REQUEST_FILENAME} -l [OR]`
 
-RewriteCond %{REQUEST_FILENAME} -d
+`RewriteCond %{REQUEST_FILENAME} -d`
 
-RewriteRule ^.*$ - [NC,L]
+`RewriteRule ^.*$ - [NC,L]`
 
-RewriteCond %{REQUEST_URI}::$1 ^(/.+)(.+)::\2$
+`RewriteCond %{REQUEST_URI}:: ^(/.+)(.+)::\2$`
 
-RewriteRule ^(.*) - [E=BASE:%1]
+`RewriteRule ^(.*) - [E=BASE:%1]`
 
-RewriteRule ^(.*)$ %{ENV:BASE}index.php [NC,L]
+`RewriteRule ^(.*)$ %{ENV:BASE}index.php [NC,L]`
